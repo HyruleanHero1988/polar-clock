@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+	body {
+		background: black;
+		margin: 0 auto;
+		display: flex;
+		justify-content: center;
+	}
+
+	.arc-text-path {
+		/* font: 16px sans-serif; */
+		/* font: 25px sans-serif; */
+		font-family: sans-serif;
+		font-weight: 600 !important;
+	}
+
+	/* .apply-font {
+		font-weight: 600 !important;
+	} */
+
+	.arc-center {
+		fill: none;
+	}
+
+	#customization {
+		color: white;
+		display: flex;
+		flex-direction: column;
+		max-height: 100vh;
+		overflow: scroll;
+		position: absolute;
+		left: 0;
+	}
+
+	#customization.hidden {
+		display: none;
+	}
+
+	.numberBox {
+		max-width: 200px;
+	}
+</style>
+<div id="customization" class="hidden">
+	<div id="font-picker"></div>
+
+	<br>
+	<span>Show Percentages</span>
+	<input type="checkbox" id="showPercentages" onclick="keyup()" >
+	<span>Seconds band show text label</span>
+	<input type="checkbox" id="secondsShowTextLabel" onclick="keyup()" >
+	<span>Minutes band show text label</span>
+	<input type="checkbox" id="minutesShowTextLabel" checked onclick="keyup()" >
+	<span>Hours band show text label</span>
+	<input type="checkbox" id="hoursShowTextLabel" checked onclick="keyup()" >
+	<span>Days band show text label</span>
+	<input type="checkbox" id="daysShowTextLabel" checked onclick="keyup()" >
+	<span>Dates band show text label</span>
+	<input type="checkbox" id="datesShowTextLabel" checked onclick="keyup()" >
+	<span>Months band show text label</span>
+	<input type="checkbox" id="monthsShowTextLabel" checked onclick="keyup()" >
+	<br>
+
+	<span>Radius</span>
+	<input type="text" id="radius" class="numberBox">
+	<!-- <span>Proportional Radius</span>
+	<input type="text" id="proportionalRadius" class="numberBox"> -->
+	
+	<!-- Initial default values -->
+	<!-- <span>Seconds band width</span>
+	<input type="text" value="0.09" id="secondsSpacing" class="numberBox">
+	<span>Minutes band width</span>
+	<input type="text" value="0.09" id="minutesSpacing" class="numberBox">
+	<span>Hours band width</span>
+	<input type="text" value="0.09" id="hoursSpacing" class="numberBox">
+	<span>Days band width</span>
+	<input type="text" value="0.09" id="daysSpacing" class="numberBox">
+	<span>Dates band width</span>
+	<input type="text" value="0.09" id="datesSpacing" class="numberBox">
+	<span>Months band width</span>
+	<input type="text" value="0.09" id="monthsSpacing" class="numberBox">
+	<br>
+	<span>Seconds band starting index</span>
+	<input type="text" value="0.7" id="secondsIndex" class="numberBox">
+	<span>Minutes band starting index</span>
+	<input type="text" value="0.6" id="minutesIndex" class="numberBox">
+	<span>Hours band starting index</span>
+	<input type="text" value="0.5" id="hoursIndex" class="numberBox">
+	<span>Days band starting index</span>
+	<input type="text" value="0.3" id="daysIndex" class="numberBox">
+	<span>Dates band starting index</span>
+	<input type="text" value="0.2" id="datesIndex" class="numberBox">
+	<span>Months band starting index</span>
+	<input type="text" value="0.1" id="monthsIndex" class="numberBox">
+	<br>
+	<span>Seconds band show text label</span>
+	<input type="checkbox" id="secondsShowTextLabel" checked onclick="keyup()" >
+	<span>Minutes band show text label</span>
+	<input type="checkbox" id="minutesShowTextLabel" checked onclick="keyup()" >
+	<span>Hours band show text label</span>
+	<input type="checkbox" id="hoursShowTextLabel" checked onclick="keyup()" >
+	<span>Days band show text label</span>
+	<input type="checkbox" id="daysShowTextLabel" checked onclick="keyup()" >
+	<span>Dates band show text label</span>
+	<input type="checkbox" id="datesShowTextLabel" checked onclick="keyup()" >
+	<span>Months band show text label</span>
+	<input type="checkbox" id="monthsShowTextLabel" checked onclick="keyup()" > -->
+	<!-- <span>Color Saturation</span>
+	<input type="text" value="60%" id="colorSaturation" class="numberBox">
+	<span>Color Lightness</span>
+	<input type="text" value="50%" id="colorLightness" class="numberBox"> -->
+
+	<!-- Low distraction mode defaults -->
+	<span>Arc Text Font Size</span>
+	<input type="text" value="20px" id="arcTextFontSize" class="numberBox">
+	<span>Inner Text Line 1 Font Size</span>
+	<input type="text" value="100px" id="innerTextLine1FontSize" class="numberBox">
+	<span>Inner Text Line 2 Font Size</span>
+	<input type="text" value="15px" id="innerTextLine2FontSize" class="numberBox">
+
+	<span>Arc Text X Offset</span>
+	<input type="text" value=".75em" id="arcTextXOffset" class="numberBox">
+	<span>Arc Text Y Offset</span>
+	<input type="text" value=".35em" id="arcTextYOffset" class="numberBox">
+	<span>Inner Text Line 1 X Offset</span>
+	<input type="text" value="0" id="innerTextLine1XOffset" class="numberBox">
+	<span>Inner Text Line 1 Y Offset</span>
+	<input type="text" value="0.2em" id="innerTextLine1YOffset" class="numberBox">
+	<span>Inner Text Line 2 X Offset</span>
+	<input type="text" value="0" id="innerTextLine2XOffset" class="numberBox">
+	<span>Inner Text Line 2 Y Offset</span>
+	<input type="text" value="3.3em" id="innerTextLine2YOffset" class="numberBox">
+	<span>Seconds band width</span>
+	<input type="text" value="0.00" id="secondsSpacing" class="numberBox">
+	<span>Minutes band width</span>
+	<input type="text" value="0.07" id="minutesSpacing" class="numberBox">
+	<span>Hours band width</span>
+	<input type="text" value="0.07" id="hoursSpacing" class="numberBox">
+	<span>Days band width</span>
+	<input type="text" value="0.07" id="daysSpacing" class="numberBox">
+	<span>Dates band width</span>
+	<input type="text" value="0.07" id="datesSpacing" class="numberBox">
+	<span>Months band width</span>
+	<input type="text" value="0.07" id="monthsSpacing" class="numberBox">
+	<br>
+	<span>Seconds band starting index</span>
+	<input type="text" value="0.82" id="secondsIndex" class="numberBox">
+	<span>Minutes band starting index</span>
+	<input type="text" value="0.76" id="minutesIndex" class="numberBox">
+	<span>Hours band starting index</span>
+	<input type="text" value="0.68" id="hoursIndex" class="numberBox">
+	<span>Days band starting index</span>
+	<input type="text" value="0.52" id="daysIndex" class="numberBox">
+	<span>Dates band starting index</span>
+	<input type="text" value="0.44" id="datesIndex" class="numberBox">
+	<span>Months band starting index</span>
+	<input type="text" value="0.36" id="monthsIndex" class="numberBox">
+	<br>
+
+
+	<!-- raspberry pi defaults -->
+	<!-- <span>Arc Text Font Size</span>
+	<input type="text" value="14px" id="arcTextFontSize" class="numberBox">
+	<span>Inner Text Line 1 Font Size</span>
+	<input type="text" value="50px" id="innerTextLine1FontSize" class="numberBox">
+	<span>Inner Text Line 2 Font Size</span>s
+	<input type="text" value="13px" id="innerTextLine2FontSize" class="numberBox">
+
+	<span>Arc Text X Offset</span>
+	<input type="text" value=".3em" id="arcTextXOffset" class="numberBox">
+	<span>Arc Text Y Offset</span>
+	<input type="text" value=".24em" id="arcTextYOffset" class="numberBox">
+	<span>Inner Text Line 1 X Offset</span>
+	<input type="text" value="0" id="innerTextLine1XOffset" class="numberBox">
+	<span>Inner Text Line 1 Y Offset</span>
+	<input type="text" value="-.2em" id="innerTextLine1YOffset" class="numberBox">
+	<span>Inner Text Line 2 X Offset</span>
+	<input type="text" value="0" id="innerTextLine2XOffset" class="numberBox">
+	<span>Inner Text Line 2 Y Offset</span>
+	<input type="text" value="1.5em" id="innerTextLine2YOffset" class="numberBox">
+
+	<br>
+	<span>Seconds band width</span>
+	<input type="text" value="0.00" id="secondsSpacing" class="numberBox">
+	<span>Minutes band width</span>
+	<input type="text" value="0.06" id="minutesSpacing" class="numberBox">
+	<span>Hours band width</span>
+	<input type="text" value="0.06" id="hoursSpacing" class="numberBox">
+	<span>Days band width</span>
+	<input type="text" value="0.06" id="daysSpacing" class="numberBox">
+	<span>Dates band width</span>
+	<input type="text" value="0.06" id="datesSpacing" class="numberBox">
+	<span>Months band width</span>
+	<input type="text" value="0.06" id="monthsSpacing" class="numberBox">
+	<br>
+	<span>Seconds band starting index</span>
+	<input type="text" value="0.7" id="secondsIndex" class="numberBox">
+	<span>Minutes band starting index</span>
+	<input type="text" value="0.75" id="minutesIndex" class="numberBox">
+	<span>Hours band starting index</span>
+	<input type="text" value="0.68" id="hoursIndex" class="numberBox">
+	<span>Days band starting index</span>
+	<input type="text" value="0.57" id="daysIndex" class="numberBox">
+	<span>Dates band starting index</span>
+	<input type="text" value="0.50" id="datesIndex" class="numberBox">
+	<span>Months band starting index</span>
+	<input type="text" value="0.43" id="monthsIndex" class="numberBox">
+	<br>
+	<span>Seconds band show text label</span>
+	<input type="checkbox" id="secondsShowTextLabel" onclick="keyup()" >
+	<span>Minutes band show text label</span>
+	<input type="checkbox" id="minutesShowTextLabel" checked onclick="keyup()" >
+	<span>Hours band show text label</span>
+	<input type="checkbox" id="hoursShowTextLabel" checked onclick="keyup()" >
+	<span>Days band show text label</span>
+	<input type="checkbox" id="daysShowTextLabel" checked onclick="keyup()" >
+	<span>Dates band show text label</span>
+	<input type="checkbox" id="datesShowTextLabel" checked onclick="keyup()" >
+	<span>Months band show text label</span>
+	<input type="checkbox" id="monthsShowTextLabel" checked onclick="keyup()" >
+	<br> -->
+
+
+</div>
+<script src="http://d3js.org/d3.v3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+<script src="font-picker.js"></script>
+<script>
+
+	// Improvements I'd like to make: 
+	//  - Minimum arc length so that words don't get cut off in cases like "1 second"
+	// - optional time and date displayed in center 
+	// - saved presets for customization menu (low distraction mode vs fully dynamic mode for example)
+	// - recenter and resize on window resize 
+	// - I want to be able to have font-picker work for center text vs arc text, but the version that 
+	//   doesn't need require and react doesn't allow for multiple font pickers. Find an alternate font picker
+	//  component to use or move this over to react I guess.
+	// - Maybe it would make sense not to tween the slower moving arcs, but to set the new static position 
+	//   on one of the lower time units. For example, when the new calculations are made for seconds band,
+	//   statically set new hour position. I believe the resolution is such that it won't be noticable.
+	// - Sometimes the seconds arc doesn't start over after completing the circle... why?
+	// - sometimes the updateSecondsArc function is called before the actual end of the minute. 
+	//    duration passed into the timeout isn't correct apparently, sometimes just slightly too early.
+	// percent through minute:  0.9999333322222037
+ 	// t:  0.9887133182844243
+	// 0.9999161009342631
+ 	// duration:  59999
+ 	// remaining:  60000
+	// d.value:  0.4999958332986108
+	// I think I need to be able to synchronize time across the whole app, which probably means generating a new 
+	// global time object when I want to make updates based on time, and only ever referencing that 
+
+	
+
+	// customization menu
+	// - start and end color, 
+	// - font,
+	// - font size,
+	// - font color
+	// - radius and width of arcs,
+	// - corner radius 
+	// - format of display string for num and units 
+	// - checkbox for display text label or not 
+	// - order of arcs 
+	// - format of display string for time and date in middle 
+	// - save settings to cookie
+	// - export settings to a json object and allow for settings import 
+	// debug abilities? start/pause, set date and time?
+
+	const a = "hsl(-180,100%,50%)";
+	const b = "hsl(180,100%,50%)";
+	const colorInterpolationString = d3.interpolateString(a, b);
+
+	let globalTime = moment();
+
+	let secondsSpacing = .09;
+	let minutesSpacing = .09;
+	let hoursSpacing = .09;
+	let daysSpacing = .09;
+	let datesSpacing = .09;
+	let monthsSpacing = .09;
+
+	let secondsIndex = .7;
+	let minutesIndex = .6;
+	let hoursIndex = .5;
+	let daysIndex = .3;
+	let datesIndex = .2;
+	let monthsIndex = .1;
+
+	// non-distracting defaults
+		secondsSpacing = .00;
+		minutesSpacing = .07;
+		hoursSpacing = .07;
+		daysSpacing = .07;
+		datesSpacing = .07;
+		monthsSpacing = .07;
+		secondsShowTextLabel = false;
+		showPercentages = true;
+		secondsIndex = .83;
+		minutesIndex = .76;
+		hoursIndex = .68;
+		daysIndex = .52;
+		datesIndex = .44;
+		monthsIndex = .36;
+	// ------------------------
+
+	// raspberry pi defaults 
+		// secondsSpacing = .00;
+		// minutesSpacing = .06;
+		// hoursSpacing = .06;
+		// daysSpacing = .06;
+		// datesSpacing = .06;
+		// monthsSpacing = .06;
+		// secondsShowTextLabel = false;
+		// secondsIndex = .83;
+		// minutesIndex = .75;
+		// hoursIndex = .68;
+		// daysIndex = .57;
+		// datesIndex = .50;
+		// monthsIndex = .43;
+	// -------------------
+
+
+	// const width = 800;
+	// const height = 480;
+
+	const width = window.innerWidth;
+	const height = window.innerHeight;
+	
+	const proportionalRadius = 1.7;
+	let radius = Math.min(width, height) / proportionalRadius;
+	document.getElementById("radius").value = radius;
+	// document.getElementById("proportionalRadius").value = proportionalRadius;
+
+	// for raspberry pi display
+	// radius = 290;
+	// document.getElementById("radius").value = radius;
+
+	var formatSecond = d3.time.format("%-S seconds"),
+		formatMinute = d3.time.format("%-M minutes"),
+		formatHour = d3.time.format("%-H hours"),
+		formatDay = d3.time.format("%A"),
+		formatDate = function (d) { d = d.getDate(); switch (10 <= d && d <= 19 ? 10 : d % 10) { case 1: d += "st"; break; case 2: d += "nd"; break; case 3: d += "rd"; break; default: d += "th"; break; } return d; },
+		formatMonth = d3.time.format("%B");
+
+	const formatLineOne = d3.time.format("%-I:%M")
+	// const formatLineOne = () => '22:22';
+
+	const formatLineTwo = () => { 
+		// return "Wednesday, September 24th 2019";
+		return globalTime.format('dddd, MMMM Do YYYY')
+	};
+
+	const updateGlobalTime = () => {
+		globalTime = moment();
+	}
+
+	var arcBody = d3.svg.arc()
+		.startAngle(0)
+		.endAngle(function (d) { return d.value * 2 * Math.PI; })
+		.innerRadius(function (d) { return d.index * radius; })
+		.outerRadius(function (d) { return (d.index + d.spacing) * radius; })
+		.cornerRadius(3);
+
+	var arcCenter = d3.svg.arc()
+		.startAngle(0)
+		.endAngle(function (d) { return d.value * 2 * Math.PI; })
+		.innerRadius(function (d) { return (d.index + d.spacing / 2) * radius; })
+		.outerRadius(function (d) { return (d.index + d.spacing / 2) * radius; });
+
+	var svg = d3.select("body").append("svg")
+		.attr("width", width)
+		.attr("height", height)
+		.append("g")
+		.attr("transform", "translate(" + width / 2 + "," + height / 2 + ")");
+
+	var field = svg.selectAll("g")
+		.data(fields)
+		.enter().append("g");
+
+	field.attr('class', function(d) {
+		return 'arc-' + d.unit;
+	});
+
+	const secondsArc = svg.select('.arc-second');
+	const minutesArc = svg.select('.arc-minute');
+	const hoursArc = svg.select('.arc-hour');
+	const daysArc = svg.select('.arc-day');
+	const datesArc = svg.select('.arc-date');
+	const monthsArc = svg.select('.arc-month');
+
+	// large screen defaults
+	let arcTextFontSize = '20px';
+	let innerTextLine1FontSize = '100px';
+	let innerTextLine2FontSize = '15px';
+	let arcTextXOffset = '.75em';
+	let arcTextYOffset = '.35em';
+	let innerTextLine1XOffset = '0em';
+	let innerTextLine1YOffset = '0.2em';
+	let innerTextLine2XOffset = '0em';
+	let innerTextLine2YOffset = '3.3em';
+
+	// raspberry pi defaults
+	// let arcTextFontSize = '14px';
+	// let innerTextLine1FontSize = '50px';
+	// let innerTextLine2FontSize = '13px';
+	// let arcTextXOffset = '.3em';
+	// let arcTextYOffset = '.24em';
+	// let innerTextLine1XOffset = '0em';
+	// let innerTextLine1YOffset = '-.2em';
+	// let innerTextLine2XOffset = '0em';
+	// let innerTextLine2YOffset = '1.5em';
+
+	field.append("path")
+		.attr("class", "arc-body");
+
+	field.append("path")
+		.attr("id", function (d, i) { return "arc-center-" + i; })
+		.attr("class", "arc-center");
+
+	field.append("text")
+		.attr("dy", arcTextYOffset)
+		.attr("dx", arcTextXOffset)
+		.style("text-anchor", "end")
+		.attr("class", "arc-text")
+		.append("textPath")
+		.attr("startOffset", "50%")
+		.attr("class", "apply-font arc-text-path")
+		.attr("font-size", arcTextFontSize)
+		.attr("xlink:href", function (d, i) { return "#arc-center-" + i; });
+
+	field.select('.arc-text-path').append('tspan').attr('class', 'time-unit');
+	field.select('.arc-text-path').append('tspan').attr('class', 'percentage');
+
+	d3.select("svg")
+		.append("text")
+		.attr("transform", "translate(" + width / 2 + "," + height / 2 + ")")
+		.style("text-anchor", "middle")
+		.attr("dy", innerTextLine1YOffset)
+		.attr("class", "apply-font center-text line-1")
+		.attr("fill", "white")
+		.attr("font-size", innerTextLine1FontSize)
+		.attr('font-family', 'sans-serif');
+
+	d3.select("svg")
+		.append("text")
+		.attr("transform", "translate(" + width / 2 + "," + height / 2 + ")")
+		.style("text-anchor", "middle")
+		.attr("dy", innerTextLine2YOffset)
+		.attr("class", "apply-font center-text line-2")
+		.attr("fill", "white")
+		.attr("font-size", innerTextLine2FontSize)
+		.attr('font-family', 'sans-serif');
+
+	// Tweening isn't missed on the date arcs as long as they are statically updated by the time unit 
+	// 2 orders of magnitude below them.
+	// - Once a minute, the Day arc is updated.
+	// - Once an hour, the Date arc is updated.
+	// - Once a day, the Month arc is updated.
+	updateSecondArc();
+	updateMinuteArc();
+	updateHourArc();
+	updateDayArc();
+	updateDateArc();
+	updateMonthArc();
+	updateText();
+	showPercentages && updatePercentages();
+
+	function getMsToEndOfTimeUnit(unit) {
+		const endOfUnitDate = moment(globalTime);
+		endOfUnitDate.endOf(unit);
+		return endOfUnitDate.valueOf() - globalTime.valueOf();
+	}
+
+	function getMsToStartOfTimeUnit(unit) {
+		const startOfUnitDate = moment(globalTime);
+		startOfUnitDate.startOf(unit);
+		return globalTime.valueOf() - startOfUnitDate.valueOf();
+	}
+
+	function getDuration(d) {
+		if(d.unit === 'second') { // Seconds arc
+			// console.log('ms to end of minute: ', getMsToEndOfTimeUnit('minute'))
+			return getMsToEndOfTimeUnit('minute');
+		} else if(d.unit === 'minute') { // Minutes arc 
+			return getMsToEndOfTimeUnit('hour');
+		} else if(d.unit === 'hour') { // Hours arc
+			return getMsToEndOfTimeUnit('day');
+		} else if(d.unit === 'day') { // Day of week arc / 0.4 is used as a spacer arc
+			return getMsToEndOfTimeUnit('week');
+		} else if(d.unit === 'date') { // Date of month arc
+			return getMsToEndOfTimeUnit('month');
+		} else if(d.unit === 'month') { // Month arc
+			return getMsToEndOfTimeUnit('year');
+		}
+	}
+
+	function formatPercentToString(unit) {
+		// return Math.floor(100 * getPercentThroughUnit(unit));
+		return (100 * getPercentThroughUnit(unit)).toFixed(2);
+	};
+
+	// adding percentages to the end of the text
+	function generatePercentages(d) {
+		if(d.unit === 'second') { // Seconds arc
+			return secondsShowTextLabel && showPercentages ? ` (${formatPercentToString('minute')}%)` : '';
+		} else if(d.unit === 'minute') { // Minutes arc 
+			return minutesShowTextLabel && showPercentages ? ` (${formatPercentToString('hour')}%)` : '';
+		} else if(d.unit === 'hour') { // Hours arc
+			return hoursShowTextLabel && showPercentages ? ` (${formatPercentToString('day')}%)` : '';
+		} else if(d.unit === 'day') { // Day of week arc / 0.4 is used as a spacer arc
+			return daysShowTextLabel && showPercentages ? ` (${formatPercentToString('week')}%)` : '';
+		} else if(d.unit === 'date') { // Date of month arc
+			return datesShowTextLabel && showPercentages ? ` (${formatPercentToString('month')}%)` : '';
+		} else if(d.unit === 'month') { // Month arc
+			return monthsShowTextLabel && showPercentages ? ` (${formatPercentToString('year')}%)` : '';
+		}
+	}
+
+	// text without percentages
+	function generateText(d) {
+		if(d.unit === 'second') { // Seconds arc
+			return secondsShowTextLabel ? formatSecond(globalTime.toDate()) : '';
+		} else if(d.unit === 'minute') { // Minutes arc 
+			return minutesShowTextLabel ? formatMinute(globalTime.toDate()) : '';
+		} else if(d.unit === 'hour') { // Hours arc
+			return hoursShowTextLabel ? formatHour(globalTime.toDate()) : '';
+		} else if(d.unit === 'day') { // Day of week arc / 0.4 is used as a spacer arc
+			return daysShowTextLabel ? formatDay(globalTime.toDate()) : '';
+		} else if(d.unit === 'date') { // Date of month arc
+			return datesShowTextLabel ? formatDate(globalTime.toDate()) : '';
+		} else if(d.unit === 'month') { // Month arc
+			return monthsShowTextLabel ? formatMonth(globalTime.toDate()) : '';
+		}
+	}
+
+	function generateCenterText(line) {
+		if(line === 1) {
+			return formatLineOne(globalTime.toDate());
+		} else if(line === 2) {
+			return formatLineTwo();
+		}
+	}
+
+	// The following are used for higher computational load but higher accuracy
+
+	function updateSecondArc(forceUpdate) {
+		if(secondsSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfMinute = getMsToEndOfTimeUnit('minute');
+			secondsArc.transition()
+				.ease("linear")
+				.duration(msToEndOfMinute)
+				.each(fieldTransition);
+			setTimeout(updateSecondArc, msToEndOfMinute + 5);
+		}
+	}
+
+	function updateMinuteArc(forceUpdate) {
+		if(minutesSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfHour = getMsToEndOfTimeUnit('hour');
+			minutesArc.transition()
+				.ease("linear")
+				.duration(msToEndOfHour)
+				.each(fieldTransition);
+			setTimeout(updateMinuteArc, msToEndOfHour + 5);
+		}
+	}
+
+	function updateSecondArc(forceUpdate) {
+		if(secondsSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfMinute = getMsToEndOfTimeUnit('minute');
+			secondsArc.transition()
+				.ease("linear")
+				.duration(msToEndOfMinute)
+				.each(fieldTransition);
+			setTimeout(updateSecondArc, msToEndOfMinute + 5);
+		}
+	}
+
+	function updateHourArc(forceUpdate) {
+		if(hoursSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfDay = getMsToEndOfTimeUnit('day');
+			hoursArc.transition()
+				.ease("linear")
+				.duration(msToEndOfDay)
+				.each(fieldTransition);
+			setTimeout(updateHourArc, msToEndOfDay + 5);
+		}
+	}
+
+	function updateDayArc(forceUpdate) {
+		if(daysSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfWeek = getMsToEndOfTimeUnit('week');
+			daysArc.transition()
+				.ease("linear")
+				.duration(msToEndOfWeek)
+				.each(fieldTransition);
+			setTimeout(updateDayArc, msToEndOfWeek + 5);
+		}
+	}
+
+	function updateDateArc(forceUpdate) {
+		if(datesSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfMonth = getMsToEndOfTimeUnit('month');
+			datesArc.transition()
+				.ease("linear")
+				.duration(msToEndOfMonth)
+				.each(fieldTransition);
+			setTimeout(updateDateArc, msToEndOfMonth + 5);
+		}
+	}
+
+	function updateMonthArc(forceUpdate) {
+		if(monthsSpacing > 0 || forceUpdate) {
+			updateGlobalTime();
+			field.data(fields);
+			const msToEndOfYear = getMsToEndOfTimeUnit('year');
+			monthsArc.transition()
+				.ease("linear")
+				.duration(msToEndOfYear)
+				.each(fieldTransition);
+			setTimeout(updateMonthArc, msToEndOfYear + 5);
+		}
+	}
+
+	// The following functions are used for lower computational load,
+	// not constantly recalculating the highest time unit arcs 
+
+	// function updateSecondArc(forceUpdate) {
+	// 	if(secondsSpacing > 0 || daysSpacing > 0 || forceUpdate) {
+	// 		updateGlobalTime();
+	// 		field.data(fields);
+	// 		const msToEndOfMinute = getMsToEndOfTimeUnit('minute');
+	// 		if(secondsSpacing > 0 || forceUpdate) {
+	// 			secondsArc.transition()
+	// 				.ease("linear")
+	// 				.duration(msToEndOfMinute)
+	// 				.each(fieldTransition);
+	// 		}
+	// 		if(daysSpacing > 0 || forceUpdate) staticPositionUpdate(daysArc);
+	// 		setTimeout(updateSecondArc, msToEndOfMinute + 5);
+	// 	}
+	// }
+
+	// function updateMinuteArc(forceUpdate) {
+	// 	if(minutesSpacing > 0 || datesSpacing > 0 || forceUpdate) {
+	// 		updateGlobalTime();
+	// 		field.data(fields);
+	// 		const msToEndOfHour = getMsToEndOfTimeUnit('hour');
+	// 		if(minutesSpacing > 0 || forceUpdate) {
+	// 			minutesArc.transition()
+	// 				.ease("linear")
+	// 				.duration(msToEndOfHour)
+	// 				.each(fieldTransition);
+	// 		}
+	// 		if(datesSpacing > 0 || forceUpdate) staticPositionUpdate(datesArc);
+	// 		setTimeout(updateMinuteArc, msToEndOfHour + 5);
+	// 	}
+	// }
+
+	// function updateHourArc(forceUpdate) {
+	// 	if(hoursSpacing > 0 || monthsSpacing > 0 || forceUpdate) {
+	// 		updateGlobalTime();
+	// 		field.data(fields);
+	// 		const msToEndOfDay = getMsToEndOfTimeUnit('day');
+	// 		if(hoursSpacing > 0 || forceUpdate) {
+	// 			hoursArc.transition()
+	// 				.ease("linear")
+	// 				.duration(msToEndOfDay)
+	// 				.each(fieldTransition);
+	// 		}
+	// 		if(monthsSpacing > 0 || forceUpdate) staticPositionUpdate(monthsArc);
+	// 		setTimeout(updateHourArc, msToEndOfDay + 5);
+	// 	}
+	// }
+
+	function staticPositionUpdate(arc) {
+		arc.select('.arc-body')
+			.attr('d', arcBody)
+			.attr("fill", function (d) {
+					return d3.hsl(colorInterpolationString(d.value));
+			});
+		arc.select('.arc-center')
+			.attr('d', arcCenter)
+	}
+
+	function fieldTransition() {
+		var field = d3.select(this).transition();
+		field.select(".arc-body")
+			.attrTween("d", arcTween(arcBody))
+			.attrTween("fill", function (d) {
+				return function () {
+					return d3.hsl(colorInterpolationString(d.value));
+				};
+			});
+
+		field.select(".arc-center")
+			.attrTween("d", arcTween(arcCenter));
+	}
+
+	function arcTween(arc) {
+		return function (d) {
+			// if(d.unit === 'second') {
+			// 		console.log('d.value: ', d.value);
+			// 	}
+			var i = d3.interpolateNumber(d.value, 1);
+			return function (t) {
+				d.value = i(t);	
+				// if(d.unit === 'second') {
+				// 	updateGlobalTime();
+				// 	console.log('ms to end of time unit: ', getMsToEndOfTimeUnit('minute'));
+				// 	console.log('percent through minute: ', getPercentThroughUnit('minute'));
+				// 	console.log('t: ', t);
+				// 	console.log(i(t));
+				// }
+				return arc(d);
+			};
+		};
+	}
+
+	function updateText() {
+		updateGlobalTime();
+		field.each(updateTextFields);
+		setTimeout(updateText, 1000 - Date.now() % 1000);
+	}
+
+	function updatePercentages() {
+		updateGlobalTime();
+		field.each(updatePercentageFields);
+		setTimeout(updatePercentages, 600 - Date.now() % 600);
+	}
+
+	function updateTextFields() {
+		var field = d3.select(this);
+		const lineOne = d3.select('.line-1');
+		const lineTwo = d3.select('.line-2');
+		field.select('.arc-text')
+			.attr('dx', function(d) { return (d.value > 0.24 && d.value < 0.74) ? arcTextXOffset : '-' + arcTextXOffset })
+			.style('text-anchor', function(d) { return (d.value > 0.24 && d.value < 0.74) ? 'start' : 'end' });
+
+		field.select('.time-unit')
+			.text(function (d) { return generateText(d); });
+
+		lineOne.text(function() {return generateCenterText(1)});
+		lineTwo.text(function() {return generateCenterText(2)});
+	}
+
+	function updatePercentageFields() {
+		var field = d3.select(this);
+		field.select('.percentage').text(function (d) { return generatePercentages(d)});
+	}
+
+	//creates a listener for when you press a key
+	window.onkeyup = keyup;
+
+	function keyup(e) {
+		//setting your input text to the global Javascript Variable for every key press
+		secondsSpacing = parseFloat(document.getElementById("secondsSpacing").value);
+		minutesSpacing = parseFloat(document.getElementById("minutesSpacing").value);
+		hoursSpacing = parseFloat(document.getElementById("hoursSpacing").value);
+		daysSpacing = parseFloat(document.getElementById("daysSpacing").value);
+		datesSpacing = parseFloat(document.getElementById("datesSpacing").value);
+		monthsSpacing = parseFloat(document.getElementById("monthsSpacing").value);
+
+		secondsIndex = parseFloat(document.getElementById("secondsIndex").value);
+		minutesIndex = parseFloat(document.getElementById("minutesIndex").value);
+		hoursIndex = parseFloat(document.getElementById("hoursIndex").value);
+		daysIndex = parseFloat(document.getElementById("daysIndex").value);
+		datesIndex = parseFloat(document.getElementById("datesIndex").value);
+		monthsIndex = parseFloat(document.getElementById("monthsIndex").value);
+
+		secondsShowTextLabel = document.getElementById("secondsShowTextLabel").checked;
+		minutesShowTextLabel = document.getElementById("minutesShowTextLabel").checked;
+		hoursShowTextLabel = document.getElementById("hoursShowTextLabel").checked;
+		daysShowTextLabel = document.getElementById("daysShowTextLabel").checked;
+		datesShowTextLabel = document.getElementById("datesShowTextLabel").checked;
+		monthsShowTextLabel = document.getElementById("monthsShowTextLabel").checked;
+		showPercentages = document.getElementById('showPercentages').checked;
+
+		arcTextFontSize = document.getElementById("arcTextFontSize").value;
+		innerTextLine1FontSize = document.getElementById("innerTextLine1FontSize").value;
+		innerTextLine2FontSize = document.getElementById("innerTextLine2FontSize").value;
+
+		arcTextXOffset = document.getElementById("arcTextXOffset").value;
+		innerTextLine1XOffset = document.getElementById("innerTextLine1XOffset").value;
+		innerTextLine2XOffset = document.getElementById("innerTextLine2XOffset").value;
+
+		arcTextYOffset = document.getElementById("arcTextYOffset").value;
+		innerTextLine1YOffset = document.getElementById("innerTextLine1YOffset").value;
+		innerTextLine2YOffset = document.getElementById("innerTextLine2YOffset").value;
+
+		const lineOne = d3.select('.line-1');
+		const lineTwo = d3.select('.line-2');
+		lineOne.attr('font-size', innerTextLine1FontSize)
+			.attr('dx', innerTextLine1XOffset)
+			.attr('dy', innerTextLine1YOffset);
+		lineTwo.attr('font-size', innerTextLine2FontSize)
+			.attr('dx', innerTextLine2XOffset)
+			.attr('dy', innerTextLine2YOffset);
+		field.select('.arc-text-path')
+			.attr('font-size', arcTextFontSize);
+
+		field.select('.arc-text')
+			.attr('dx', arcTextXOffset);
+
+		field.select('.arc-text')
+			.attr('dy', arcTextYOffset);
+
+		radius = parseFloat(document.getElementById("radius").value);
+		// proportionalRadius = parseFloat(document.getElementById("proportionalRadius").value);
+		// radius = Math.min(width, height) / proportionalRadius;
+
+		if(e && e.keyCode == 27) {
+			var element = document.getElementById("customization");
+			element.classList.toggle("hidden");
+		}
+		updateSecondArc(true);
+		updateMinuteArc(true);
+		updateHourArc(true);
+		updateDayArc(true);
+		updateDateArc(true);
+		updateMonthArc(true);
+		updateText();
+		showPercentages && updatePercentages();
+	}
+
+	function getPercentThroughUnit(unit) {
+		const duration = getMsToStartOfTimeUnit(unit);
+		const remaining = getMsToEndOfTimeUnit(unit);
+		// if(unit === 'minute') {
+		// 	console.log('duration: ', duration);
+		// 	console.log('remaining: ', remaining);
+		// }
+		return duration / (remaining + duration);
+	}
+
+	function fields() {
+		return [
+			{ index: secondsIndex, unit:'second', value: getPercentThroughUnit('minute'), spacing: secondsSpacing },
+			{ index: minutesIndex, unit:'minute',  value: getPercentThroughUnit('hour'), spacing: minutesSpacing },
+			{ index: hoursIndex, unit:'hour',  value: getPercentThroughUnit('day'), spacing: hoursSpacing },
+			{ index: daysIndex, unit:'day',  value: getPercentThroughUnit('week'), spacing: daysSpacing },
+			{ index: datesIndex, unit:'date',  value: getPercentThroughUnit('month'), spacing: datesSpacing },
+			{ index: monthsIndex, unit:'month',  value: getPercentThroughUnit('year'), spacing: monthsSpacing }
+		];
+	}
+
+</script>
+<script> 
+const fontPicker = new FontPicker(
+	'AIzaSyBBQwijrRIPgBZ7j2LjokpyKAt-Lz_J3Uc', // Google API key
+	"Poppins", // Default font
+	{ limit: 100 } // Additional options
+);
+</script>
